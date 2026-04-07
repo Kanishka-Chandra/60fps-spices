@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VARNA. | Modern Spice Purveyors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: "#F4F0EB",
+              swissblack: "#111111",
+              spice: {
+                chili: "#D9381E",
+                turmeric: "#F2A900",
+                saffron: "#FF7A00",
+                cardamom: "#4A7C59",
+                cumin: "#8B5A2B",
+                pepper: "#2C2C2C",
+                coriander: "#D4A373",
+                masala: "#9B2226",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            animation: {
+              marquee: "marquee 25s linear infinite",
+            },
+            keyframes: {
+              marquee: {
+                "0%": { transform: "translateX(0%)" },
+                "100%": { transform: "translateX(-50%)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f4f0eb;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #111111;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      /* Grid definitions for the Swiss 1px border look */
+      .swiss-grid-container {
+        background-color: #111111;
+        border-top: 1px solid #111111;
+        border-bottom: 1px solid #111111;
+        display: grid;
+        gap: 1px;
+      }
+      .swiss-grid-item {
+        background-color: #f4f0eb;
+      }
+
+      /* Smooth image color reveal */
+      .img-reveal {
+        filter: grayscale(100%) contrast(1.1);
+        transition: filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .group:hover .img-reveal {
+        filter: grayscale(0%) contrast(1);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-cream text-swissblack font-sans selection:bg-spice-saffron selection:text-white flex flex-col min-h-screen"
+  >
+    <!-- 1. Navigation -->
+    <header class="border-b border-swissblack sticky top-0 bg-cream z-50">
+      <div class="px-6 py-4 flex justify-between items-center">
+        <div class="text-3xl font-black tracking-tighter uppercase">Varna.</div>
+        <nav
+          class="hidden md:flex gap-12 font-bold text-sm tracking-widest uppercase"
+        >
+          <a href="#products" class="hover:text-spice-chili transition-colors"
+            >Shop</a
+          >
+          <a href="#process" class="hover:text-spice-turmeric transition-colors"
+            >Process</a
+          >
+          <a href="#journal" class="hover:text-spice-saffron transition-colors"
+            >Journal</a
+          >
+        </nav>
+        <button
+          class="font-bold text-sm tracking-widest uppercase border border-swissblack px-6 py-3 hover:bg-swissblack hover:text-cream transition-colors"
+        >
+          Cart (0)
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 flex-grow min-h-[85vh]">
+      <div
+        class="p-8 md:p-16 lg:p-24 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-swissblack"
+      >
+        <h1
+          class="text-7xl md:text-[8rem] lg:text-[10rem] font-black uppercase tracking-tighter leading-[0.85] mb-12"
+        >
+          Pure<br />
+          Indian<br />
+          <span
+            class="text-spice-chili inline-block hover:text-spice-turmeric transition-colors duration-500"
+            >Heat.</span
+          >
+        </h1>
+        <p
+          class="text-xl md:text-2xl font-medium max-w-lg leading-relaxed text-swissblack/80"
+        >
+          Unadulterated, single-origin spices curated from the finest farms
+          across the subcontinent. Bold flavors, uncompromising design.
+        </p>
+        <div class="mt-12">
+          <a
+            href="#products"
+            class="inline-block bg-swissblack text-cream px-10 py-5 font-bold text-sm uppercase tracking-widest hover:bg-spice-chili transition-colors"
+          >
+            Explore Collection
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="relative overflow-hidden group border-b border-swissblack lg:border-b-0 min-h-[50vh] lg:min-h-full bg-swissblack"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=1600"
+          alt="Spice flatlay"
+          class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-luminosity group-hover:mix-blend-normal transition-all duration-1000 group-hover:scale-105"
+          onerror="this.style.display = 'none'"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-swissblack/80 to-transparent"
+        ></div>
+        <h2
+          class="absolute bottom-8 left-8 right-8 text-4xl md:text-6xl font-black text-cream tracking-tighter uppercase leading-none z-30"
+        >
+          100% Raw<br />Flavor.
+        </h2>
+      </div>
+    </section>
+
+    <!-- 3. Marquee Banner -->
+    <div
+      class="border-b border-swissblack bg-swissblack text-cream overflow-hidden py-5 flex whitespace-nowrap"
+    >
+      <div
+        class="animate-marquee inline-block font-bold tracking-widest uppercase text-sm"
+      >
+        <span class="mx-10">Single Origin</span> •
+        <span class="mx-10">Ethically Sourced</span> •
+        <span class="mx-10">Zero Preservatives</span> •
+        <span class="mx-10">Pure Flavor</span> •
+        <span class="mx-10 text-spice-turmeric">Harvested by Hand</span> •
+        <span class="mx-10">Ethically Sourced</span> •
+        <span class="mx-10 text-spice-chili">Zero Preservatives</span> •
+        <span class="mx-10">Pure Flavor</span> •
+        <span class="mx-10">Single Origin</span> •
+        <span class="mx-10">Ethically Sourced</span> •
+        <span class="mx-10 text-spice-cardamom">Zero Preservatives</span> •
+        <span class="mx-10">Pure Flavor</span>
+      </div>
+    </div>
+
+    <!-- 4. Process / Origins -->
+    <section
+      id="process"
+      class="grid grid-cols-1 lg:grid-cols-2 border-b border-swissblack"
+    >
+      <div
+        class="relative h-[60vh] lg:h-auto border-b lg:border-b-0 lg:border-r border-swissblack bg-gray-200"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1604085440679-b7891784ebf3?auto=format&fit=crop&q=80&w=1200"
+          alt="Mortar and pestle"
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover grayscale"
+          onerror="this.style.display = 'none'"
+        />
+      </div>
+      <div class="p-8 md:p-16 lg:p-24 flex flex-col justify-center bg-cream">
+        <h3
+          class="text-sm font-bold tracking-widest uppercase mb-6 text-spice-turmeric"
+        >
+          The Method
+        </h3>
+        <h2
+          class="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-[0.9] mb-8"
+        >
+          Farm.<br />Mill.<br />Table.
+        </h2>
+        <p
+          class="text-lg font-medium text-swissblack/80 max-w-md mb-8 leading-relaxed"
+        >
+          We bypass the commodity market entirely. By partnering directly with
+          generational farms in Kerala, Rajasthan, and Kashmir, we ensure our
+          spices are harvested at peak volatile oil content. Cool-ground in
+          small batches to preserve integrity.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Products Section -->
+    <section id="products" class="pt-24 md:pt-32 pb-12 px-8 md:px-16 bg-cream">
+      <div
+        class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16"
+      >
+        <div>
+          <h3
+            class="text-sm font-bold tracking-widest uppercase mb-4 text-spice-chili"
+          >
+            The Collection
+          </h3>
+          <h2
+            class="text-6xl md:text-8xl font-black tracking-tighter uppercase leading-none max-w-2xl"
+          >
+            Essential<br />Inventory.
+          </h2>
+        </div>
+        <p class="text-lg font-medium max-w-sm text-swissblack/80">
+          Our meticulously sourced library of eight foundational spices.
+          Photographed raw. Designed for the modern kitchen.
+        </p>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section
+      class="swiss-grid-container grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+    >
+      <!-- SKU 1 -->
+      <div class="swiss-grid-item group relative aspect-[4/5] flex flex-col">
+        <div class="h-1/2 w-full overflow-hidden bg-[#E8E4DF] relative">
+          <img
+            src="https://images.unsplash.com/photo-1506802913710-11ebf8298dc3?auto=format&fit=crop&q=80&w=600"
+            alt="Kashmiri Chili"
+            class="w-full h-full object-cover img-reveal"
+            loading="lazy"
+          />
+          <div
+            class="absolute top-4 left-4 right-4 flex justify-between text-xs font-bold uppercase tracking-widest text-swissblack mix-blend-difference bg-white/60 px-2 py-1 backdrop-blur-sm"
+          >
+            <span>01</span><span>Kashmir</span>
+          </div>
+        </div>
+        <div
+          class="h-1/2 p-6 flex flex-col justify-between transition-colors duration-300 group-hover:bg-spice-chili group-hover:text-white"
+        >
+          <div>
+            <h4
+              class="text-4xl font-black tracking-tighter uppercase leading-none mb-2"
+            >
+              Kashmiri<br />Chili
+            </h4>
+            <p class="text-sm font-medium opacity-80 line-clamp-2">
+              Vibrant crimson, mild heat, intense fruitiness.
+            </p>
+          </div>
+          <div
+            class="flex justify-between items-end border-t border-current pt-4"
+          >
+            <span class="text-xl font-bold">$14.00</span>
+            <button
+              class="font-bold text-xs uppercase tracking-widest opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKU 2 -->
+      <div class="swiss-grid-item group relative aspect-[4/5] flex flex-col">
+        <div class="h-1/2 w-full overflow-hidden bg-[#E8E4DF] relative">
+          <img
+            src="https://images.unsplash.com/photo-1615485925600-97237c4fc1ec?auto=format&fit=crop&q=80&w=600"
+            alt="Turmeric"
+            class="w-full h-full object-cover img-reveal"
+            loading="lazy"
+          />
+          <div
+            class="absolute top-4 left-4 right-4 flex justify-between text-xs font-bold uppercase tracking-widest text-swissblack mix-blend-difference bg-white/60 px-2 py-1 backdrop-blur-sm"
+          >
+            <span>02</span><span>Alleppey</span>
+          </div>
+        </div>
+        <div
+          class="h-1/2 p-6 flex flex-col justify-between transition-colors duration-300 group-hover:bg-spice-turmeric group-hover:text-swissblack"
+        >
+          <div>
+            <h4
+              class="text-4xl font-black tracking-tighter uppercase leading-none mb-2"
+            >
+              Golden<br />Turmeric
+            </h4>
+            <p class="text-sm font-medium opacity-80 line-clamp-2">
+              High curcumin content, deep earthy aroma.
+            </p>
+          </div>
+          <div
+            class="flex justify-between items-end border-t border-current pt-4"
+          >
+            <span class="text-xl font-bold">$12.00</span>
+            <button
+              class="font-bold text-xs uppercase tracking-widest opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKU 3 -->
+      <div class="swiss-grid-item group relative aspect-[4/5] flex flex-col">
+        <div class="h-1/2 w-full overflow-hidden bg-[#E8E4DF] relative">
+          <img
+            src="https://images.unsplash.com/photo-1508269966154-8c634b1509eb?auto=format&fit=crop&q=80&w=600"
+            alt="Black Pepper"
+            class="w-full h-full object-cover img-reveal"
+            loading="lazy"
+          />
+          <div
+            class="absolute top-4 left-4 right-4 flex justify-between text-xs font-bold uppercase tracking-widest text-swissblack mix-blend-difference bg-white/60 px-2 py-1 backdrop-blur-sm"
+          >
+            <span>03</span><span>Malabar</span>
+          </div>
+        </div>
+        <div
+          class="h-1/2 p-6 flex flex-col justify-between transition-colors duration-300 group-hover:bg-spice-pepper group-hover:text-white"
+        >
+          <div>
+            <h4
+              class="text-4xl font-black tracking-tighter uppercase leading-none mb-2"
+            >
+              Tellicherry<br />Pepper
+            </h4>
+            <p class="text-sm font-medium opacity-80 line-clamp-2">
+              Extra large berries, complex citrus notes.
+            </p>
+          </div>
+          <div
+            class="flex justify-between items-end border-t border-current pt-4"
+          >
+            <span class="text-xl font-bold">$16.00</span>
+            <button
+              class="font-bold text-xs uppercase tracking-widest opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKU 4 -->
+      <div class="swiss-grid-item group relative aspect-[4/5] flex flex-col">
+        <div class="h-1/2 w-full overflow-hidden bg-[#E8E4DF] relative">
+          <img
+            src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=600"
+            alt="Cardamom"
+            class="w-full h-full object-cover img-reveal"
+            loading="lazy"
+          />
+          <div
+            class="absolute top-4 left-4 right-4 flex justify-between text-xs font-bold uppercase tracking-widest text-swissblack mix-blend-difference bg-white/60 px-2 py-1 backdrop-blur-sm"
+          >
+            <span>04</span><span>Idukki</span>
+          </div>
+        </div>
+        <div
+          class="h-1/2 p-6 flex flex-col justify-between transition-colors duration-300 group-hover:bg-spice-cardamom group-hover:text-white"
+        >
+          <div>
+            <h4
+              class="text-4xl font-black tracking-tighter uppercase leading-none mb-2"
+            >
+              Green<br />Cardamom
+            </h4>
+            <p class="text-sm font-medium opacity-80 line-clamp-2">
+              Plump pods, intensely floral and minty.
+            </p>
+          </div>
+          <div
+            class="flex justify-between items-end border-t border-current pt-4"
+          >
+            <span class="text-xl font-bold">$24.00</span>
+            <button
+              class="font-bold text-xs uppercase tracking-widest opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKU 5 -->
+      <div class="swiss-grid-item group relative aspect-[4/5] flex flex-col">
+        <div class="h-1/2 w-full overflow-hidden bg-[#E8E4DF] relative">
+          <img
+            src="https://images.unsplash.com/photo-1621236378699-8597fc6a05b3?auto=format&fit=crop&q=80&w=600"
+            alt="Saffron"
+            class="w-full h-full object-cover img-reveal"
+            loading="lazy"
+          />
+          <div
+            class="absolute top-4 left-4 right-4 flex justify-between text-xs font-bold uppercase tracking-widest text-swissblack mix-blend-difference bg-white/60 px-2 py-1 backdrop-blur-sm"
+          >
+            <span>05</span><span>Pampore</span>
+          </div>
+        </div>
+        <div
+          class="h-1/2 p-6 flex flex-col justify-between transition-colors duration-300 group-hover:bg-spice-saffron group-hover:text-swissblack"
+        >
+          <div>
+            <h4
+              class="text-4xl font-black tracking-tighter uppercase leading-none mb-2"
+            >
+              Mongra<br />Saffron
+            </h4>
+            <p class="text-sm font-medium opacity-80 line-clamp-2">
+              Pure stigma threads, honey-like and rich.
+            </p>
+          </div>
+          <div
+            class="flex justify-between items-end border-t border-current pt-4"
+          >
+            <span class="text-xl font-bold">$45.00</span>
+            <button
+              class="font-bold text-xs uppercase tracking-widest opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKU 6 -->
+      <div class="swiss-grid-item group relative aspect-[4/5] flex flex-col">
+        <div class="h-1/2 w-full overflow-hidden bg-[#E8E4DF] relative">
+          <img
+            src="https://images.unsplash.com/photo-1532336414038-cb11d7cb6565?auto=format&fit=crop&q=80&w=600"
+            alt="Cumin"
+            class="w-full h-full object-cover img-reveal"
+            loading="lazy"
+          />
+          <div
+            class="absolute top-4 left-4 right-4 flex justify-between text-xs font-bold uppercase tracking-widest text-swissblack mix-blend-difference bg-white/60 px-2 py-1 backdrop-blur-sm"
+          >
+            <span>06</span><span>Gujarat</span>
+          </div>
+        </div>
+        <div
+          class="h-1/2 p-6 flex flex-col justify-between transition-colors duration-300 group-hover:bg-spice-cumin group-hover:text-white"
+        >
+          <div>
+            <h4
+              class="text-4xl font-black tracking-tighter uppercase leading-none mb-2"
+            >
+              Roasted<br />Cumin
+            </h4>
+            <p class="text-sm font-medium opacity-80 line-clamp-2">
+              Toasted whole, smoky, savory depth.
+            </p>
+          </div>
+          <div
+            class="flex justify-between items-end border-t border-current pt-4"
+          >
+            <span class="text-xl font-bold">$10.00</span>
+            <button
+              class="font-bold text-xs uppercase tracking-widest opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKU 7 -->
+      <div class="swiss-grid-item group relative aspect-[4/5] flex flex-col">
+        <div class="h-1/2 w-full overflow-hidden bg-[#E8E4DF] relative">
+          <img
+            src="https://images.unsplash.com/photo-1627042633145-b780d842ba45?auto=format&fit=crop&q=80&w=600"
+            alt="Coriander"
+            class="w-full h-full object-cover img-reveal"
+            loading="lazy"
+          />
+          <div
+            class="absolute top-4 left-4 right-4 flex justify-between text-xs font-bold uppercase tracking-widest text-swissblack mix-blend-difference bg-white/60 px-2 py-1 backdrop-blur-sm"
+          >
+            <span>07</span><span>Rajasthan</span>
+          </div>
+        </div>
+        <div
+          class="h-1/2 p-6 flex flex-col justify-between transition-colors duration-300 group-hover:bg-spice-coriander group-hover:text-swissblack"
+        >
+          <div>
+            <h4
+              class="text-4xl font-black tracking-tighter uppercase leading-none mb-2"
+            >
+              Whole<br />Coriander
+            </h4>
+            <p class="text-sm font-medium opacity-80 line-clamp-2">
+              Bright, citrusy, lightly toasted seeds.
+            </p>
+          </div>
+          <div
+            class="flex justify-between items-end border-t border-current pt-4"
+          >
+            <span class="text-xl font-bold">$9.00</span>
+            <button
+              class="font-bold text-xs uppercase tracking-widest opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKU 8 -->
+      <div class="swiss-grid-item group relative aspect-[4/5] flex flex-col">
+        <div class="h-1/2 w-full overflow-hidden bg-[#E8E4DF] relative">
+          <img
+            src="https://images.unsplash.com/photo-1559137198-d784a9e1e247?auto=format&fit=crop&q=80&w=600"
+            alt="Garam Masala"
+            class="w-full h-full object-cover img-reveal"
+            loading="lazy"
+          />
+          <div
+            class="absolute top-4 left-4 right-4 flex justify-between text-xs font-bold uppercase tracking-widest text-swissblack mix-blend-difference bg-white/60 px-2 py-1 backdrop-blur-sm"
+          >
+            <span>08</span><span>House</span>
+          </div>
+        </div>
+        <div
+          class="h-1/2 p-6 flex flex-col justify-between transition-colors duration-300 group-hover:bg-spice-masala group-hover:text-white"
+        >
+          <div>
+            <h4
+              class="text-4xl font-black tracking-tighter uppercase leading-none mb-2"
+            >
+              Garam<br />Masala
+            </h4>
+            <p class="text-sm font-medium opacity-80 line-clamp-2">
+              Our signature 12-spice roasted blend.
+            </p>
+          </div>
+          <div
+            class="flex justify-between items-end border-t border-current pt-4"
+          >
+            <span class="text-xl font-bold">$18.00</span>
+            <button
+              class="font-bold text-xs uppercase tracking-widest opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Press / Testimonials -->
+    <section
+      class="py-24 md:py-32 px-8 md:px-16 border-b border-swissblack bg-cream text-center"
+    >
+      <h3
+        class="text-sm font-bold tracking-widest uppercase mb-12 text-spice-saffron"
+      >
+        The Verdict
+      </h3>
+      <p
+        class="text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter max-w-5xl mx-auto leading-tight text-swissblack"
+      >
+        "Varna has completely redefined the baseline for what spices should
+        taste like.
+        <span class="text-spice-chili"
+          >Explosive, pure, and architecturally perfect.</span
+        >"
+      </p>
+      <p
+        class="mt-12 font-bold text-sm tracking-widest uppercase text-swissblack/60"
+      >
+        — The Culinary Gazette
+      </p>
+    </section>
+
+    <!-- 7. Info / Manifesto Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 border-b border-swissblack">
+      <div
+        class="bg-swissblack text-cream p-12 md:p-24 flex flex-col justify-center"
+      >
+        <h2
+          class="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-[0.9] mb-8"
+        >
+          Color.<br />Aroma.<br />Structure.
+        </h2>
+        <p class="text-lg text-cream/70 max-w-md mb-12 leading-relaxed">
+          We approach spices the way architects approach materials. No fillers,
+          no compromises. Just structural integrity and explosive flavor sourced
+          directly from the growers. Read our manifesto to understand our
+          uncompromising standards.
+        </p>
+        <a
+          href="#"
+          class="inline-block border border-cream px-8 py-4 font-bold text-sm uppercase tracking-widest hover:bg-cream hover:text-swissblack transition-colors self-start"
+        >
+          Read the Manifesto
+        </a>
+      </div>
+      <div class="bg-cream p-12 md:p-24 flex flex-col justify-center">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-16">
+          <div>
+            <div
+              class="w-12 h-12 bg-spice-turmeric mb-6 rounded-full flex items-center justify-center font-bold text-white"
+            >
+              01
+            </div>
+            <h3 class="text-2xl font-black uppercase tracking-tighter mb-4">
+              Sourcing
+            </h3>
+            <p class="text-swissblack/80 font-medium leading-relaxed">
+              Direct trade relationships with generational farms across the
+              Indian subcontinent ensures peak potency and fair wages.
+            </p>
+          </div>
+          <div>
+            <div
+              class="w-12 h-12 bg-spice-chili mb-6 flex items-center justify-center font-bold text-white"
+            >
+              02
+            </div>
+            <h3 class="text-2xl font-black uppercase tracking-tighter mb-4">
+              Processing
+            </h3>
+            <p class="text-swissblack/80 font-medium leading-relaxed">
+              Ground in small batches using traditional cool-grinding methods to
+              preserve volatile essential oils that industrial grinders destroy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. The Journal (Recipes/Articles) -->
+    <section
+      id="journal"
+      class="py-24 md:py-32 bg-cream border-b border-swissblack"
+    >
+      <div class="px-8 md:px-16 mb-16 flex justify-between items-end">
+        <h2
+          class="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none"
+        >
+          Field<br />Notes.
+        </h2>
+        <a
+          href="#"
+          class="hidden md:inline-block font-bold text-sm uppercase tracking-widest border-b border-swissblack pb-1 hover:text-spice-chili hover:border-spice-chili transition-colors"
+          >View All</a
+        >
+      </div>
+
+      <div
+        class="swiss-grid-container grid-cols-1 md:grid-cols-3 border-t-0 border-b-0"
+      >
+        <!-- Article 1 -->
+        <a
+          href="#"
+          class="swiss-grid-item group block p-8 hover:bg-swissblack hover:text-cream transition-colors duration-300"
+        >
+          <div class="aspect-[3/2] overflow-hidden mb-6 bg-gray-200">
+            <img
+              src="https://images.unsplash.com/photo-1606913084603-3e7702b01627?auto=format&fit=crop&q=80&w=800"
+              alt="Cooking"
+              class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+            />
+          </div>
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-spice-cardamom group-hover:text-spice-turmeric mb-3 block"
+            >Recipe</span
+          >
+          <h3 class="text-2xl font-black uppercase tracking-tight mb-4">
+            The Perfect Kashmiri Rogan Josh
+          </h3>
+          <p class="font-medium opacity-80 line-clamp-2">
+            Mastering the balance of heat and aromatics using our signature
+            Kashmiri Chili.
+          </p>
+        </a>
+
+        <!-- Article 2 -->
+        <a
+          href="#"
+          class="swiss-grid-item group block p-8 hover:bg-swissblack hover:text-cream transition-colors duration-300"
+        >
+          <div class="aspect-[3/2] overflow-hidden mb-6 bg-gray-200">
+            <img
+              src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=800"
+              alt="Farm"
+              class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+            />
+          </div>
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-spice-turmeric group-hover:text-spice-saffron mb-3 block"
+            >Origin Story</span
+          >
+          <h3 class="text-2xl font-black uppercase tracking-tight mb-4">
+            Harvesting Alleppey Turmeric
+          </h3>
+          <p class="font-medium opacity-80 line-clamp-2">
+            A photographic journey into the heart of Kerala's golden root
+            harvest.
+          </p>
+        </a>
+
+        <!-- Article 3 -->
+        <a
+          href="#"
+          class="swiss-grid-item group block p-8 hover:bg-swissblack hover:text-cream transition-colors duration-300"
+        >
+          <div class="aspect-[3/2] overflow-hidden mb-6 bg-gray-200">
+            <img
+              src="https://images.unsplash.com/photo-1532336414038-cb11d7cb6565?auto=format&fit=crop&q=80&w=800"
+              alt="Chemistry"
+              class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+            />
+          </div>
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-spice-chili group-hover:text-spice-chili mb-3 block"
+            >Science</span
+          >
+          <h3 class="text-2xl font-black uppercase tracking-tight mb-4">
+            The Chemistry of Blooming Spices
+          </h3>
+          <p class="font-medium opacity-80 line-clamp-2">
+            Why tempering whole spices in hot oil fundamentally changes their
+            flavor profile.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 9. Newsletter -->
+    <section
+      class="bg-spice-chili text-white py-24 md:py-32 px-8 md:px-16 text-center"
+    >
+      <h2
+        class="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none mb-6"
+      >
+        Join the List.
+      </h2>
+      <p class="text-lg font-medium opacity-90 max-w-md mx-auto mb-10">
+        Early access to limited harvest drops, recipes, and dispatches from the
+        spice trail. No spam.
+      </p>
+      <form
+        class="max-w-xl mx-auto flex flex-col sm:flex-row gap-0 border border-white p-1 bg-white/10"
+      >
+        <input
+          type="email"
+          placeholder="YOUR EMAIL ADDRESS"
+          class="flex-grow bg-transparent text-white placeholder-white/60 font-bold text-sm tracking-widest uppercase px-6 py-4 outline-none border-none"
+        />
+        <button
+          type="submit"
+          class="bg-white text-spice-chili font-bold text-sm tracking-widest uppercase px-8 py-4 hover:bg-swissblack hover:text-white transition-colors"
+        >
+          Subscribe
+        </button>
+      </form>
+    </section>
+
+    <!-- 10. Footer -->
+    <footer class="bg-cream pt-24 pb-8 px-8 md:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-32">
+        <div class="md:col-span-2">
+          <h2
+            class="text-[6rem] md:text-[10rem] lg:text-[14rem] font-black tracking-tighter uppercase leading-[0.75] -ml-2 text-swissblack"
+          >
+            Varna.
+          </h2>
+        </div>
+        <div
+          class="flex flex-col gap-5 font-bold text-sm uppercase tracking-widest pt-4"
+        >
+          <h4 class="text-spice-cardamom mb-4">Navigation</h4>
+          <a href="#" class="hover:text-spice-chili transition-colors"
+            >Shop All</a
+          >
+          <a href="#" class="hover:text-spice-chili transition-colors"
+            >Our Story</a
+          >
+          <a href="#" class="hover:text-spice-chili transition-colors"
+            >Journal</a
+          >
+          <a href="#" class="hover:text-spice-chili transition-colors"
+            >Wholesale</a
+          >
+          <a href="#" class="hover:text-spice-chili transition-colors">FAQ</a>
+        </div>
+        <div
+          class="flex flex-col gap-5 font-bold text-sm uppercase tracking-widest pt-4"
+        >
+          <h4 class="text-spice-cardamom mb-4">Connect</h4>
+          <a href="#" class="hover:text-spice-saffron transition-colors"
+            >Instagram</a
+          >
+          <a href="#" class="hover:text-spice-saffron transition-colors"
+            >Twitter</a
+          >
+          <a href="#" class="hover:text-spice-saffron transition-colors"
+            >Pinterest</a
+          >
+          <a href="#" class="hover:text-spice-saffron transition-colors"
+            >Email Us</a
+          >
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center pt-8 border-t border-swissblack font-bold text-xs uppercase tracking-widest opacity-80"
+      >
+        <p>&copy; 2026 Varna Spices. All rights reserved.</p>
+        <div class="flex gap-8 mt-6 md:mt-0">
+          <a href="#" class="hover:text-spice-chili">Privacy Policy</a>
+          <a href="#" class="hover:text-spice-chili">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
